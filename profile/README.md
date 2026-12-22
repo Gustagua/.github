@@ -31,7 +31,7 @@ Plataforma de gestión de operaciones para piscinas (piletería). Los pileteros 
 - **De monorepo a multi-repo.** Hay un repo por artefacto desplegable, nombrado `capa-usuario[-plataforma]`: la capa es `front`, `backend` o `lib` (`bff` queda reservada); el usuario es quien usa la app (puede llevar delante el dominio, como en `pileteria-pileteros`) y la plataforma va solo en `front`.
 - **Librerías compartidas por tag.** Las apps consumen `lib-core` y `lib-ui` como dependencias git con tag `vX.Y.Z`, sin pub.dev. Un cambio llega a una app cuando esta sube el tag.
 - **Sincronización nueva en el mobile (offline-first).** Todo lo que sube va a una sola cola persistente, que corre con la app abierta. El reporte se envía antes que sus fotos, nada se borra del teléfono hasta que el servidor confirma y el piletero ve qué falta subir.
-- **Fotos en Cloudflare R2, detrás de Supabase.** Las fotos son privadas y ninguna app conoce las credenciales de R2: la subida y la lectura se autorizan desde Supabase.
+- **Fotos en Cloudflare R2, detrás de Supabase.** Ninguna app conoce las credenciales de R2: la subida se autoriza desde Supabase.
 - **Sin BFF por ahora.** Las apps hablan directo con Supabase; un BFF por aplicación queda como destino diferido.
 
 ## Cómo se conecta
